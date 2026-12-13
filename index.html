@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSiUM · Test 2 Mastery — Platforma E-Learningowa</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Topbar -->
+    <header class="mobile-header">
+      <button id="mobile-menu-btn" class="icon-btn" aria-label="Otwórz menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="mobile-brand">
+        <span class="brand-dot"></span>
+        <span>PSiUM · Test 2 Mastery</span>
+      </div>
+      <div id="mobile-grade-badge" class="grade-pill">Ocena: —</div>
+    </header>
+
+    <!-- Backdrop for mobile drawer -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-logo">P2</div>
+          <div>
+            <div class="brand-title">PSiUM · Test 2</div>
+            <div class="brand-subtitle">Mastery Platform · Cel: 5.0</div>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span class="progress-label">Twój postęp kursu</span>
+            <span id="sidebar-progress-pct" class="progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="sidebar-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="sidebar-mastered-count">0 / 10 modułów</span>
+            <span id="sidebar-grade-est" class="grade-est">Prognoza: 2.0</span>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="sidebar-search" type="text" placeholder="Szukaj pojęcia (np. LOF, VIF, IQR)..." autocomplete="off">
+          <button id="sidebar-search-clear" class="search-clear" title="Wyczyść" hidden>&times;</button>
+        </div>
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-mode-group">
+          <div class="nav-group-label">Tryby nauki</div>
+          <button class="nav-mode-btn active" data-view="module">
+            <span class="nav-icon">📚</span>
+            <span>Kurs i Laboratoria</span>
+          </button>
+          <button class="nav-mode-btn" data-view="flashcards">
+            <span class="nav-icon">🗂️</span>
+            <span>Fiszki pojęciowe</span>
+            <span id="nav-fc-count" class="nav-badge">0</span>
+          </button>
+          <button class="nav-mode-btn" data-view="exam">
+            <span class="nav-icon">🎯</span>
+            <span>Symulator Kolokwium</span>
+          </button>
+          <button class="nav-mode-btn" data-view="cheatsheet">
+            <span class="nav-icon">⚡</span>
+            <span>Ściągawka & Wzory</span>
+          </button>
+        </div>
+
+        <div id="sidebar-modules-list" class="sidebar-modules-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="reset-progress-btn" class="btn-ghost-sm" title="Wyzeruj zapisany postęp">
+          ↺ Resetuj postęp
+        </button>
+        <span class="offline-pill">100% Offline</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="main-content">
+      <div class="loading-placeholder">Ładowanie platformy PSiUM Test 2...</div>
+    </main>
+  </div>
+
+  <!-- Scripts loaded in dependency order (classic scripts for file:// compatibility) -->
+  <script src="js/state.js"></script>
+  <script src="js/content-prep.js"></script>
+  <script src="js/content-models.js"></script>
+  <script src="js/labs-prep.js"></script>
+  <script src="js/labs-models.js"></script>
+  <script src="js/assessments.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
